@@ -166,8 +166,6 @@ async function submit(e) {
 }
 
 function init() {
-  $('[data-year]').textContent = new Date().getFullYear();
-  $('[data-nav-toggle]').addEventListener('click', () => $('.nav-links').classList.toggle('open'));
   $('[data-service-text]').textContent = serviceText;
   $('[data-marketing-text]').textContent = marketingText;
 

@@ -63,3 +63,13 @@
   .hp-back { white-space: nowrap; }
   .site-footer .container { text-align: center; }
 }
+
+/* Neutraler Rahmen: nur MONAT-Logo oben, nur Pflichtlinks unten */
+.hp-header { background: #fff; display: flex; justify-content: center; align-items: center; padding: 22px 16px; border-bottom: 1px solid var(--c-border); }
+.hp-header img { height: 22px; width: auto; }
+.hp-footer { text-align: center; padding: 18px 16px 26px; font-size: .82rem; color: var(--c-text-soft); background: var(--c-bg-soft); }
+.hp-footer a { color: var(--c-text-soft); }
+.hp-footer a:hover { color: var(--c-primary); }
+html { background: var(--c-bg-soft); }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > .hp { flex: 1; }
