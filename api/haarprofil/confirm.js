@@ -4,7 +4,8 @@
 //
 // Bewusst POST statt GET: Mail-Scanner rufen Links in Mails automatisch auf.
 // Ein GET-Link würde so ohne Zutun der Person bestätigen. Der Link in der Mail
-// öffnet deshalb nur die Seite /haarprofil-bestaetigung, dort klickt die Person.
+// öffnet deshalb die Seite /haarprofil-bestaetigung, deren Skript hier per POST
+// bestätigt – ohne weiteren Klick, aber nicht durch bloßes Abrufen des Links.
 
 import { configured, sb, q, sinceIso, hashToken, DOI_DAYS, addToMarketingList } from '../_lib/haarprofil.js';
 
