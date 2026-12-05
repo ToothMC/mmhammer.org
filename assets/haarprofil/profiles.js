@@ -40,8 +40,9 @@ export const addons = {
 //
 // Bewusst KEINE Links auf einzelne Produkte: Ohne Shop-Cookie landen
 // Produktlinks bei Erstbesuchern auf der US-Übersicht (geprüft 2026-12-05).
-// Verlässlich ist nur MONATs Länderauswahl: Sie öffnet Meikes Shop direkt im
-// Markt Deutschland (market_id=25, language_id=53 = Deutsch).
+// Shop-Button = derselbe Link wie auf mmhammer.org. Ein Link, der neue
+// Besucher zuverlässig in den Markt Deutschland bringt, ist noch offen
+// (offizieller Link aus Meikes MONAT-Backoffice angefragt).
 const SHOP = 'https://meikehammer.mymonat.com';
 
 export const catalog = {
@@ -135,7 +136,7 @@ export const products = {
 products.default = products['normal:kraeftig'];
 
 // Allgemeiner Link (Button in Mail 0) – Kauf und Registrierung nur dort.
-export const shopUrl = `${SHOP}/render_site/meikehammer/change_site_market?language_id=53&market_id=25`;
+export const shopUrl = `${SHOP}/`;
 
 export function describe(profile) {
   const s = scalp[profile.scalp] ?? scalp.normal;
