@@ -387,7 +387,8 @@ p:last-child { margin-bottom: 0; }
 @media (max-width:860px){ .ka-split,.ka-grid{ grid-template-columns:1fr; gap:36px; } .ka-photo{ order:-1; } .ka-photo figcaption{ left:8px; } }
 @media (max-width:860px){ .ka-hero { padding:40px 0 48px; } .ka-photo img { width:230px; } .ka-photo figcaption { left:-10px; bottom:14px; font-size:.9rem; padding:8px 14px; } }
 
-/* Karte mit mehreren Links (MONAT) */
-.card-links { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-.card-links .card-link { margin-top: 0; padding-top: 0; }
-.card-links .card-link:hover { color: var(--c-accent-dark); }
+/* Link direkt unter einer Karte (Haarprofil unter MONAT) – zählt nicht zur Kartenhöhe */
+.card-stack { position: relative; display: flex; flex-direction: column; }
+.card-stack > .card { flex: 1; }
+.card-below { position: absolute; top: 100%; left: 0; right: 0; margin-top: 14px; text-align: center; font-weight: 600; color: var(--c-primary); }
+.card-below:hover { color: var(--c-accent-dark); }
