@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anmeldung bestätigen | mmhammer.org</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/haarprofil/haarprofil.css">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="module" src="assets/haarprofil/confirm.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img src="images/logo-red.png" alt="M+M Hammer Logo" width="56" height="40">
+      <span>M+M Hammer Ltd</span>
+    </a>
+  </nav>
+</header>
+<main class="hp">
+  <div class="hp-shell">
+    <section class="hp-screen" data-screen="confirm">
+      <span class="hp-eyebrow">Haarprofil</span>
+      <h1 tabindex="-1">Möchtest du Pflegetipps von Meike bekommen?</h1>
+      <p class="hp-lead">Mit einem Klick bestätigst du, dass du gelegentlich Tipps und Empfehlungen zu deinem Haarprofil per E-Mail bekommen möchtest. Abmelden kannst du dich jederzeit.</p>
+      <button type="button" class="btn hp-btn" data-confirm>Ja, bestätigen</button>
+      <div class="hp-status" data-status role="status" aria-live="polite"></div>
+    </section>
+    <section class="hp-screen" data-screen="ok" hidden>
+      <span class="hp-eyebrow">Bestätigt</span>
+      <h1 tabindex="-1">Danke, du bist dabei.</h1>
+      <p class="hp-lead">Ab jetzt bekommst du ab und zu Pflegetipps passend zu deinem Haarprofil. In jeder Mail findest du einen Link zum Abmelden.</p>
+      <a class="btn hp-btn" href="index.html">Zur Startseite</a>
+    </section>
+    <section class="hp-screen" data-screen="error" hidden>
+      <span class="hp-eyebrow">Hoppla</span>
+      <h1 tabindex="-1">Dieser Link ist nicht mehr gültig.</h1>
+      <p class="hp-lead">Vielleicht ist er abgelaufen oder unvollständig kopiert. Deine Auswertung hast du trotzdem – für die Pflegetipps kannst du das Haarprofil einfach noch einmal ausfüllen.</p>
+      <a class="btn hp-btn" href="haarprofil.html">Zum Haarprofil</a>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>M+M Hammer Ltd</strong><br>Akoursos 30A, 8560 Pegeia, Paphos, Cyprus<br><a href="kontakt.html">Kontakt</a> · <a href="impressum.html">Impressum &amp; Datenschutz</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Haarprofil – kostenlos in 3 Minuten | mmhammer.org</title>
+<meta name="description" content="Neun kurze Fragen zu Kopfhaut und Haar – danach bekommst du deine persönliche Pflege-Empfehlung von Meike per E-Mail.">
+<meta name="robots" content="noindex, nofollow">
+<!-- Bewusst ohne Analytics und ohne externe Schriften: kein Tracking vor einer Einwilligung. -->
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/haarprofil/haarprofil.css">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+<meta name="theme-color" content="#1A1A1A">
+<script type="module" src="assets/haarprofil/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img src="images/logo-red.png" alt="M+M Hammer Logo" width="56" height="40">
+      <span>M+M Hammer Ltd</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menü öffnen" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html#hammer-time">Hammer-Time</a></li>
+      <li><a href="villa-potima.html">Villa Potima</a></li>
+      <li><a href="haarprofil.html" class="active">Haarprofil</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="hp">
+  <div class="hp-shell">
+    <!-- Start -->
+    <section class="hp-screen" data-screen="start">
+      <span class="hp-eyebrow">Kostenloses Haarprofil</span>
+      <h1 tabindex="-1">Welche Pflege passt wirklich zu deinem Haar?</h1>
+      <p class="hp-lead">Neun kurze Fragen zu Kopfhaut und Haar. Danach schicke ich dir deine persönliche Empfehlung per E-Mail.</p>
+      <ul class="hp-facts">
+        <li>Dauert etwa 3 Minuten</li>
+        <li>Keine Fragen zur Gesundheit</li>
+        <li>Gespeichert wird erst, wenn du absendest</li>
+      </ul>
+      <button type="button" class="btn hp-btn" data-action="begin">Los geht's</button>
+      <p class="hp-sign">Meike Hammer, unabhängige MONAT-Partnerin</p>
+    </section>
+
+    <!-- Fragen -->
+    <section class="hp-screen" data-screen="question" hidden>
+      <div class="hp-progress" aria-hidden="true"><span data-progress-bar></span></div>
+      <p class="hp-step" data-step></p>
+      <fieldset class="hp-q">
+        <legend><h1 tabindex="-1" data-q-text></h1></legend>
+        <p class="hp-hint" data-q-hint></p>
+        <div class="hp-options" data-options></div>
+      </fieldset>
+      <div class="hp-nav">
+        <button type="button" class="hp-back" data-action="back">← Zurück</button>
+        <button type="button" class="btn hp-btn" data-action="next" hidden>Weiter</button>
+      </div>
+    </section>
+
+    <!-- Vorschau + Absenden -->
+    <section class="hp-screen" data-screen="result" hidden>
+      <span class="hp-eyebrow">Dein Haarprofil</span>
+      <h1 tabindex="-1" data-result-title></h1>
+      <p class="hp-lead" data-result-text></p>
+      <ul class="hp-addons" data-result-addons></ul>
+
+      <form class="hp-form" data-form novalidate>
+        <h2>Deine Empfehlung per E-Mail</h2>
+        <p class="hp-form-intro">Welche Produkte zu deinem Profil passen und wie du sie anwendest, schicke ich dir direkt zu.</p>
+        <div class="hp-row hp-row-split">
+          <div>
+            <label for="hp-name">Vorname <span class="hp-opt">(optional)</span></label>
+            <input type="text" id="hp-name" name="firstName" autocomplete="given-name" maxlength="60">
+          </div>
+          <div>
+            <label for="hp-email">E-Mail</label>
+            <input type="email" id="hp-email" name="email" autocomplete="email" required maxlength="254">
+          </div>
+        </div>
+        <div class="hp-row hp-honeypot" aria-hidden="true">
+          <label for="hp-website">Website (bitte freilassen)</label>
+          <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="hp-check">
+          <input type="checkbox" name="marketing" data-marketing>
+          <span data-marketing-text></span>
+        </label>
+        <button type="submit" class="btn hp-btn" data-submit>Auswertung zusenden</button>
+        <p class="hp-legal"><span data-service-text></span> Mehr dazu in den <a href="impressum.html#datenschutz">Datenschutzhinweisen</a>.</p>
+        <div class="hp-status" data-status role="status" aria-live="polite"></div>
+      </form>
+      <button type="button" class="hp-back" data-action="restart">Antworten ändern</button>
+    </section>
+
+    <!-- Danke -->
+    <section class="hp-screen" data-screen="done" hidden>
+      <span class="hp-eyebrow">Fast geschafft</span>
+      <h1 tabindex="-1">Deine Auswertung ist unterwegs.</h1>
+      <p class="hp-lead">Schau in dein Postfach – in ein paar Minuten ist sie da. Falls nicht, wirf einen Blick in den Spam-Ordner.</p>
+      <p class="hp-note" data-done-doi hidden>Du hast auch Pflegetipps angefordert. Dafür bekommst du eine zweite, kurze Mail mit einem Bestätigungslink. Erst wenn du den klickst, bist du angemeldet.</p>
+      <a class="btn hp-btn" href="index.html">Zur Startseite</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>M+M Hammer Ltd</strong><br>Akoursos 30A, 8560 Pegeia, Paphos, Cyprus<br><a href="kontakt.html">Kontakt</a> · <a href="impressum.html">Impressum &amp; Datenschutz</a></div>
+    <div class="copyright" style="grid-column:1/-1;">© <span data-year></span> M+M Hammer Ltd · HE424634 · CY10424634L</div>
+  </div>
+</footer>
+</body>
+</html>

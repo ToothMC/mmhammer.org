@@ -63,3 +63,25 @@ Im Finder: `website`-Ordner kopieren nach `/Users/michaelhammer/Projekte/mmhamme
 ## Bilder
 
 Bilder werden direkt von Google Sites geladen (URLs in den HTML-Dateien). Sie funktionieren so wie sie sind. Falls Google sie irgendwann entfernt, kannst du die Bilder lokal ablegen und URLs ersetzen – sag Bescheid.
+
+---
+
+## Haarprofil (Branch `haarprofil`, Testbetrieb)
+
+Fragebogen mit Profil-Auswertung per Mail und getrenntem Double-Opt-in für Pflegetipps. Bauplan: `MONAT/haarprofil-umsetzung.md`.
+
+| Datei | Inhalt |
+|---|---|
+| `haarprofil.html`, `haarprofil-bestaetigung.html` | Fragebogen und Bestätigungsseite (noindex, ohne Analytics/externe Schriften) |
+| `assets/haarprofil/questions.js` | Die 9 Fragen – Werte nie umbenennen, Labels dürfen sich ändern |
+| `assets/haarprofil/scoring.js` | Profilcode Kopfhaut × Haar (läuft im Browser und auf dem Server) |
+| `assets/haarprofil/profiles.js` | Texte + Produktzuordnung – **noch Platzhalter, wartet auf MONAT-Freigabe** |
+| `assets/haarprofil/consent.js` | Einwilligungstexte – **Entwurf, rechtlich prüfen lassen** |
+| `api/haarprofil/submit.js` | Speichern, Mail 0, ggf. Bestätigungsmail; Ratenbegrenzung 5/h je IP, 3/Tag je Adresse |
+| `api/haarprofil/confirm.js` | Double-Opt-in bestätigen (POST, damit Mail-Scanner nichts auslösen) |
+| `api/haarprofil/cleanup.js` | Täglicher Cron: unbestätigte Marketing-Einträge nach 14 Tagen löschen |
+| `api/haarprofil/delete.js` | Löschanfrage per Admin-Token |
+| `supabase/haarprofil.sql` | Tabellen `leads` + `consents`, RLS an ohne Policy |
+| `.env.example` | Benötigte Umgebungsvariablen |
+
+Einrichtung für den Test: Supabase-Projekt in der EU anlegen → `supabase/haarprofil.sql` im SQL-Editor ausführen → Variablen aus `.env.example` in Vercel für **Preview** eintragen → Branch pushen. Vercel baut eine Vorschau-URL; nur dort ist der Teaser auf der Startseite sichtbar.

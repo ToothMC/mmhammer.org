@@ -5,3 +5,6 @@ Thumbs.db
 .idea/
 node_modules/
 .vercel
+.env
+.env.*
+!.env.example
