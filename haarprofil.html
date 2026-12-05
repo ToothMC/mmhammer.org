@@ -53,7 +53,16 @@
       <p class="hp-lead" data-result-text></p>
       <ul class="hp-addons" data-result-addons></ul>
 
-      <form class="hp-form" data-form novalidate>
+      <form data-form novalidate>
+      <!-- Werbe-Einwilligung: muss aktiv gesetzt werden, nie vorausgefüllt (EuGH Planet49) -->
+      <label class="hp-optin">
+        <input type="checkbox" name="marketing" data-marketing>
+        <span>
+          <strong>Wie geht es mit deinem Haar weiter?</strong>
+          <span data-marketing-text></span>
+        </span>
+      </label>
+      <div class="hp-form">
         <h2>Deine Empfehlung per E-Mail</h2>
         <p class="hp-form-intro">Welche Produkte zu deinem Profil passen und wie du sie anwendest, schicke ich dir direkt zu.</p>
         <div class="hp-row hp-row-split">
@@ -70,13 +79,10 @@
           <label for="hp-website">Website (bitte freilassen)</label>
           <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off">
         </div>
-        <label class="hp-check">
-          <input type="checkbox" name="marketing" data-marketing>
-          <span data-marketing-text></span>
-        </label>
         <button type="submit" class="btn hp-btn" data-submit>Auswertung zusenden</button>
         <p class="hp-legal"><span data-service-text></span> Mehr dazu in den <a href="impressum.html#datenschutz">Datenschutzhinweisen</a>.</p>
         <div class="hp-status" data-status role="status" aria-live="polite"></div>
+      </div>
       </form>
       <button type="button" class="hp-back" data-action="restart">Antworten ändern</button>
     </section>

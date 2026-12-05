@@ -9,6 +9,7 @@ export const serviceTexts = [
 ];
 
 export const marketingTexts = [
+  'Ja, schick mir Pflegetipps und Produktempfehlungen, die genau zu meinem Haarprofil passen – gelegentlich per E-Mail von Meike Hammer. Abmelden geht jederzeit mit einem Klick.',
   'Ja, ich möchte außerdem gelegentlich Pflegetipps und Produktempfehlungen von Meike Hammer per E-Mail bekommen, passend zu meinem Haarprofil. Ich kann mich jederzeit mit einem Klick wieder abmelden.',
 ];
 
