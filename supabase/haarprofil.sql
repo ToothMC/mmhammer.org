@@ -1,12 +1,15 @@
--- Haarprofil – Datenbankschema für Supabase (Region: EU / Frankfurt).
--- Im Supabase-Dashboard unter "SQL Editor" einmal ausführen.
+-- Haarprofil – Datenbankschema für Supabase (Region: EU).
+-- Eingespielt im Projekt "haarprofil" (eu-west-1) am 2026-12-05.
+-- Für ein neues Projekt im Supabase-Dashboard unter "SQL Editor" einmal ausführen.
 
-create extension if not exists citext;
+-- Erweiterungen gehören nicht ins öffentliche Schema (Supabase-Sicherheitsprüfung).
+create schema if not exists extensions;
+create extension if not exists citext with schema extensions;
 
 create table if not exists public.leads (
   id              uuid primary key default gen_random_uuid(),
   created_at      timestamptz not null default now(),
-  email           citext not null,
+  email           extensions.citext not null,
   first_name      text,
   answers         jsonb not null,
   profile_code    text not null,
@@ -38,3 +41,13 @@ alter table public.leads    enable row level security;
 alter table public.consents enable row level security;
 
 revoke all on public.leads, public.consents from anon, authenticated;
+
+-- Nur nötig, wenn beim Anlegen "Enable RLS on new tables automatically" an war:
+-- Supabase legt dafür public.rls_auto_enable() an, die sonst per API aufrufbar
+-- gemeldet wird. Das Event-Trigger greift auch nach dem Entzug weiter.
+do $$ begin
+  if exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+             where n.nspname = 'public' and p.proname = 'rls_auto_enable') then
+    revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end $$;
