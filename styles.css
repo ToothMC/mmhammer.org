@@ -387,9 +387,7 @@ p:last-child { margin-bottom: 0; }
 @media (max-width:860px){ .ka-split,.ka-grid{ grid-template-columns:1fr; gap:36px; } .ka-photo{ order:-1; } .ka-photo figcaption{ left:8px; } }
 @media (max-width:860px){ .ka-hero { padding:40px 0 48px; } .ka-photo img { width:230px; } .ka-photo figcaption { left:-10px; bottom:14px; font-size:.9rem; padding:8px 14px; } }
 
-/* Haarprofil-Teaser (Startseite) */
-.hp-teaser { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 28px auto 0; max-width: 760px; background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); padding: 20px 26px; box-shadow: var(--shadow-sm); color: var(--c-text-soft); transition: transform .2s, box-shadow .2s; }
-.hp-teaser:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); color: var(--c-text-soft); }
-.hp-teaser strong { display: block; color: var(--c-primary-dark); font-size: 1.08rem; margin-bottom: 2px; }
-.hp-teaser-cta { flex-shrink: 0; font-weight: 600; color: var(--c-primary); }
-@media (max-width: 600px) { .hp-teaser { flex-direction: column; align-items: flex-start; } }
+/* Karte mit mehreren Links (MONAT) */
+.card-links { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.card-links .card-link { margin-top: 0; padding-top: 0; }
+.card-links .card-link:hover { color: var(--c-accent-dark); }
