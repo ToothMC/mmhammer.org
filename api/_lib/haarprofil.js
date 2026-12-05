@@ -104,10 +104,10 @@ export async function sendResultMail(email, firstName, profile) {
     <h3 style="color:#2B1F15;font-size:17px;margin:28px 0 8px;">Meine Empfehlung für dich</h3>
     ${rows.map(([label, p]) => `<div style="background:#F2EDE5;border-radius:10px;padding:14px 16px;margin:0 0 10px;">
       <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8C7A56;">${esc(label)}</div>
-      <div style="font-weight:600;">${esc(p.name)}</div>
+      <div style="font-weight:600;">${p.url ? `<a href="${esc(p.url)}" style="color:#2B1F15;">${esc(p.name)}</a>` : esc(p.name)}</div>
       <div style="color:#6B5D52;font-size:14px;">${esc(p.use)}</div></div>`).join('')}
     ${d.addons.length ? `<ul style="padding-left:20px;color:#6B5D52;">${d.addons.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
-    <p style="margin:28px 0;"><a href="${shopUrl}" style="background:#3D2B1F;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600;">Produkte ansehen</a></p>
+    <p style="margin:28px 0;"><a href="${shopUrl}" style="background:#3D2B1F;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600;">Zu meinem MONAT-Shop</a></p>
     <p>Wenn du Fragen hast, antworte einfach auf diese Mail.</p>
     <p>Liebe Grüße<br>Meike</p>`);
   const text = `${firstName ? `Hallo ${firstName},` : 'Hallo,'}
@@ -118,10 +118,10 @@ ${d.title}
 ${d.text}
 
 Meine Empfehlung für dich:
-${rows.map(([l, p]) => `- ${l}: ${p.name} – ${p.use}`).join('\n')}
+${rows.map(([l, p]) => `- ${l}: ${p.name} – ${p.use}${p.url ? `\n  ${p.url}` : ''}`).join('\n')}
 ${d.addons.map((a) => `- ${a}`).join('\n')}
 
-Produkte ansehen: ${shopUrl}
+Zu meinem MONAT-Shop: ${shopUrl}
 
 Liebe Grüße
 Meike`;
