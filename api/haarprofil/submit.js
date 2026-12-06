@@ -8,7 +8,7 @@ import { profileOf } from '../../assets/haarprofil/scoring.js';
 import { serviceTexts, marketingTexts } from '../../assets/haarprofil/consent.js';
 import {
   configured, sb, sbCount, q, sinceIso, hashToken, clientIp,
-  sendResultMail, sendConfirmMail,
+  sendResultMail, sendConfirmMail, sendLeadNotification,
 } from '../_lib/haarprofil.js';
 
 const HOUR = 3600e3;
@@ -101,6 +101,13 @@ export default async function handler(req, res) {
       // Auswertung ist raus – das ist die bestellte Leistung. DOI-Fehler nur loggen.
       console.error(`haarprofil doi lead ${leadId}:`, err.message);
     }
+  }
+
+  // Benachrichtigung an euch. Schlägt sie fehl, hat die Kundin ihre Auswertung trotzdem.
+  try {
+    await sendLeadNotification({ leadId, email, firstName, profile, answers: v.answers, marketing, source });
+  } catch (err) {
+    console.error(`haarprofil notify lead ${leadId}:`, err.message);
   }
 
   console.log(`haarprofil: lead ${leadId} profil ${profile.code} marketing=${marketing} doi=${confirmSent}`);

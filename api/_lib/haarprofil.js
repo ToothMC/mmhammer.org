@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { Resend } from 'resend';
 import { describe, shopUrl } from '../../assets/haarprofil/profiles.js';
+import { questions } from '../../assets/haarprofil/questions.js';
 
 const SB_URL = process.env.SUPABASE_URL;
 const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -78,11 +79,11 @@ const REPLY_TO = process.env.HAARPROFIL_REPLY_TO || process.env.CONTACT_TO_EMAIL
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-async function send({ to, subject, html, text }) {
+async function send({ to, subject, html, text, replyTo = REPLY_TO }) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { data, error } = await resend.emails.send({
-    from: FROM, to: [to], subject, html, text,
-    ...(REPLY_TO ? { replyTo: REPLY_TO } : {}),
+    from: FROM, to: Array.isArray(to) ? to : [to], subject, html, text,
+    ...(replyTo ? { replyTo } : {}),
   });
   if (error) throw new Error(`resend ${error.name}: ${error.message}`);
   return data?.id;
@@ -144,6 +145,73 @@ ${link}
 
 Der Link gilt ${DOI_DAYS} Tage. Wenn du das nicht angefordert hast, ignoriere diese Mail einfach – dann passiert nichts.`;
   return send({ to: email, subject: 'Bitte bestätige deine Anmeldung', html, text });
+}
+
+// ---------- Interne Benachrichtigung ----------
+
+// Empfänger wie beim Kontaktformular; mehrere Adressen kommagetrennt möglich.
+function notifyRecipients() {
+  const raw = process.env.HAARPROFIL_NOTIFY_TO || process.env.CONTACT_TO_EMAIL || 'info@mmhammer.org';
+  return raw.split(',').map((s) => s.trim()).filter(Boolean);
+}
+
+// Antworten mit Fragetext und Klartext-Labels statt technischer Werte.
+function readableAnswers(answers) {
+  return questions.map((q) => {
+    const vals = [].concat(answers?.[q.id] ?? []);
+    const labels = vals.map((v) => q.options.find((o) => o.value === v)?.label ?? v);
+    return [q.text, labels.join(', ') || '–'];
+  });
+}
+
+// Eine Mail an euch pro abgeschicktem Haarprofil. "Antworten" geht an die Kundin.
+export async function sendLeadNotification({ leadId, email, firstName, profile, answers, marketing, source }) {
+  const d = describe(profile);
+  const who = firstName || email;
+  const when = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' });
+  const facts = [
+    ['Vorname', firstName || '–'],
+    ['E-Mail', email],
+    ['Profil', `${d.title} (${profile.code})`],
+    ['Pflegetipps', marketing ? 'angehakt – Bestätigung per Link ausstehend' : 'nein'],
+    ['Quelle', source || '–'],
+    ['Zeitpunkt', when],
+  ];
+  const answerRows = readableAnswers(answers);
+  const productRows = [['Basis', d.products.haupt], ['Partner', d.products.partner], ['Extra', d.products.extra]];
+  const td = 'padding:6px 12px 6px 0;vertical-align:top;';
+  const table = (rows) => `<table style="border-collapse:collapse;width:100%;font-size:15px;">${rows.join('')}</table>`;
+
+  const html = wrap(`
+    <h2 style="color:#2B1F15;font-size:20px;margin:0 0 16px;">Neues Haarprofil von ${esc(who)}</h2>
+    ${table(facts.map(([k, v]) => `<tr><td style="${td}color:#6B5D52;white-space:nowrap;">${esc(k)}</td><td style="${td}">${
+      k === 'E-Mail' ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : `<strong>${esc(v)}</strong>`}</td></tr>`))}
+    <h3 style="color:#2B1F15;font-size:16px;margin:24px 0 8px;">Antworten</h3>
+    ${table(answerRows.map(([qText, a]) => `<tr><td style="${td}color:#6B5D52;">${esc(qText)}</td><td style="${td}">${esc(a)}</td></tr>`))}
+    <h3 style="color:#2B1F15;font-size:16px;margin:24px 0 8px;">Empfohlen in der Auswertung</h3>
+    ${table(productRows.map(([k, p]) => `<tr><td style="${td}color:#6B5D52;">${esc(k)}</td><td style="${td}">${esc(p.name)}</td></tr>`))}
+    ${d.addons.length ? `<ul style="color:#6B5D52;padding-left:20px;">${d.addons.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    <p style="color:#6B5D52;font-size:13px;">Auf diese Mail antworten schreibt direkt an ${esc(who)}. Lead-ID: ${esc(leadId)}</p>`);
+
+  const text = `Neues Haarprofil von ${who}
+
+${facts.map(([k, v]) => `${k}: ${v}`).join('\n')}
+
+Antworten:
+${answerRows.map(([qText, a]) => `- ${qText} ${a}`).join('\n')}
+
+Empfohlen in der Auswertung:
+${productRows.map(([k, p]) => `- ${k}: ${p.name}`).join('\n')}
+${d.addons.map((a) => `- ${a}`).join('\n')}
+
+Auf diese Mail antworten schreibt direkt an ${who}. Lead-ID: ${leadId}`;
+
+  return send({
+    to: notifyRecipients(),
+    subject: `[Haarprofil] ${d.title} – ${who}`,
+    html, text,
+    replyTo: email,
+  });
 }
 
 // ---------- Marketing-Tool ----------
