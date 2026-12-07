@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dein Haarprofil – kostenlos in 3 Minuten</title>
-<meta name="description" content="Neun kurze Fragen zu Kopfhaut und Haar – danach bekommst du deine persönliche Pflege-Empfehlung von Meike per E-Mail.">
-<meta name="robots" content="noindex, nofollow">
+<title>Welche Haarpflege passt zu dir? Kostenloser Test in 3 Minuten</title>
+<meta name="description" content="Neun kurze Fragen zu Kopfhaut, Struktur und Pflegezielen. Danach bekommst du eine persönliche Empfehlung per E-Mail – von Meike Hammer, Haarberatung.">
+<link rel="canonical" href="https://www.mmhammer.org/haarprofil">
 <!-- Bewusst ohne Analytics und ohne externe Schriften: kein Tracking vor einer Einwilligung. -->
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/haarprofil/haarprofil.css">
@@ -14,6 +14,54 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
 <meta name="theme-color" content="#1A1A1A">
 <script type="module" src="assets/haarprofil/app.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie lange dauert der Test wirklich?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neun Fragen, eine pro Bildschirm, jeweils ein Klick. Die meisten brauchen zwei bis drei Minuten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Muss ich etwas kaufen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Auswertung ist kostenlos und an keine Bedingung geknüpft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bekomme ich danach Werbung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur wenn du das Häkchen dafür setzt. Ohne das Häkchen bekommst du genau eine E-Mail: deine Auswertung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden Gesundheitsdaten abgefragt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Keine Fragen zu Krankheiten, Medikamenten, Schwangerschaft oder Wechseljahren."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was, wenn mein Haar seit Jahren dünner wird?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dann lass das bitte ärztlich abklären, bevor du Geld für Pflege ausgibst. Pflege kann das Erscheinungsbild verändern, nicht die Ursache."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="hp-header">
@@ -30,6 +78,40 @@
       <button type="button" class="btn hp-btn" data-action="begin">Los geht's</button>
       <p class="hp-sign">Meike Hammer, unabhängige MONAT-Partnerin</p>
     </section>
+
+    <!-- Lesbarer Seiteninhalt: steht im Quelltext, bevor das Quiz startet. -->
+    <section class="hp-info" data-screen="start">
+      <h2>Was dieser Test macht</h2>
+      <p>Neun kurze Fragen zu deiner Kopfhaut, deiner Haarstruktur und dem, was dich gerade stört. Daraus entsteht ein Profil – also eine Einordnung, mit welcher Art Haar und welcher Art Kopfhaut du es zu tun hast. Auf dieser Grundlage bekommst du eine Pflegeempfehlung, die zu dir passt und nicht zum Durchschnitt.</p>
+      <p>Das Ganze dauert etwa drei Minuten. Du klickst dich durch, eine Frage pro Bildschirm, und kannst jederzeit abbrechen.</p>
+      <h2>Welche Fragen kommen auf dich zu?</h2>
+      <p>Es geht um das, was du selbst an dir beobachtest. Wie fühlt sich deine Kopfhaut nach dem Waschen an? Wie oft wäschst du? Ist dein Haar fein oder kräftig, glatt oder lockig? Ist es gefärbt, blondiert, dauergewellt? Benutzt du Föhn oder Glätteisen, und wie oft? Und zuletzt: Was wäre für dich das wichtigste Ergebnis?</p>
+      <p>Keine Frage dreht sich um Krankheiten, Medikamente oder Schwangerschaft. Solche Angaben gehören nicht in ein Webformular.</p>
+      <h2>Wie entsteht deine Empfehlung?</h2>
+      <p>Zwei Dinge entscheiden am meisten: der Zustand deiner Kopfhaut und die Vorgeschichte deines Haars. Eine empfindliche Kopfhaut braucht eine andere Reinigung als eine, die schnell nachfettet. Gefärbtes Haar verliert Feuchtigkeit schneller als unbehandeltes. Feines Haar wird von schweren Kuren platt, während kräftiges Haar sie gut verträgt.</p>
+      <p>Daraus ergibt sich ein Profil, und zu jedem Profil gehört eine kleine, konkrete Empfehlung – dazu eine Anleitung, in welcher Reihenfolge und in welcher Menge du sie benutzt. Denn die häufigsten Enttäuschungen mit Haarpflege entstehen nicht durch das falsche Produkt, sondern durch die falsche Anwendung.</p>
+      <h2>Was kostet das?</h2>
+      <p>Nichts. Du musst auch nichts kaufen, weder jetzt noch später.</p>
+      <h2>Was passiert mit deiner E-Mail-Adresse?</h2>
+      <p>Ich brauche sie, um dir die Auswertung zu schicken – dafür und für sonst nichts. Wenn du zusätzlich Pflegetipps bekommen möchtest, kannst du das separat ankreuzen. Dein Ergebnis bekommst du auch ohne dieses Häkchen, und abmelden kannst du dich jederzeit mit einem Klick.</p>
+      <h2>Was dieser Test nicht ist</h2>
+      <p>Keine Messung. Niemand schaut sich dein Haar unter dem Mikroskop an, und ich stelle keine Diagnose. Was hier passiert, ist das, was eine gute Beraterin im Laden auch machen würde: zuhören, nachfragen, einordnen.</p>
+      <p>Und wenn dein Haar seit Jahren dünner wird, dann gehört das zu einer Ärztin und nicht in einen Fragebogen. Schilddrüse, Eisenwerte und Hormone sind die häufigen Ursachen, und keine davon löst eine Pflegeserie.</p>
+      <h2>Wer wertet das aus?</h2>
+      <p>Ich, Meike Hammer. Ich habe selbst feines Haar und beschäftige mich seit Jahren damit. Ich bin unabhängige MONAT Market Partnerin – ich empfehle also Produkte eines Herstellers, mit dem ich zusammenarbeite, und ich verdiene daran. Das sollst du wissen, bevor du mir schreibst.</p>
+      <h2>Häufige Fragen</h2>
+      <h3>Wie lange dauert der Test wirklich?</h3>
+      <p>Neun Fragen, eine pro Bildschirm, jeweils ein Klick. Die meisten brauchen zwei bis drei Minuten.</p>
+      <h3>Muss ich etwas kaufen?</h3>
+      <p>Nein. Die Auswertung ist kostenlos und an keine Bedingung geknüpft.</p>
+      <h3>Bekomme ich danach Werbung?</h3>
+      <p>Nur wenn du das Häkchen dafür setzt. Ohne das Häkchen bekommst du genau eine E-Mail: deine Auswertung.</p>
+      <h3>Werden Gesundheitsdaten abgefragt?</h3>
+      <p>Nein. Keine Fragen zu Krankheiten, Medikamenten, Schwangerschaft oder Wechseljahren.</p>
+      <h3>Was, wenn mein Haar seit Jahren dünner wird?</h3>
+      <p>Dann lass das bitte ärztlich abklären, bevor du Geld für Pflege ausgibst. Pflege kann das Erscheinungsbild verändern, nicht die Ursache.</p>
+    </section>
+
 
     <!-- Fragen -->
     <section class="hp-screen" data-screen="question" hidden>
