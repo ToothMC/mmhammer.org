@@ -87,4 +87,5 @@ body > .hp { flex: 1; }
 .hp-info h2:first-child { margin-top: 0; }
 .hp-info h3 { font-size: 1rem; color: var(--c-primary-dark); margin: 18px 0 6px; }
 .hp-info p { color: var(--c-text-soft); margin-bottom: 12px; }
+.hp-info p a { color: var(--c-primary); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
 @media (max-width: 560px) { .hp-info { padding: 26px 22px 22px; border-radius: 18px; } }
